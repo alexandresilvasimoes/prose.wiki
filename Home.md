@@ -94,12 +94,12 @@ The ProblemRules store the rules of the problem. Its general structure is:
 
 In order to model your problem, you must accomplish the following steps:
 
-* Model your states
-* Assign your initial state
-* Explain what are your goals
-* Explain how to print your state
-* Define your problem's rules
-* Define your problem's heuristics and cost (If using heuristic-based algorithms)
+1. Model your states
+2. Assign your initial state
+3. Explain what are your goals
+4. Explain how to print your state
+5. Define your problem's rules
+6. Define your problem's heuristics and cost (If using heuristic-based algorithms)
 
 ----
 
