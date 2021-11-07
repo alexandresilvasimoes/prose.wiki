@@ -1,4 +1,4 @@
-#summary Describes 8-Puzzle problem implementation in ProSE
+# ProSE - Problem Search Environment
 
 = What is it? =
 
