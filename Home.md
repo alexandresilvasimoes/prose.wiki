@@ -48,8 +48,8 @@ If you would like to develop code to a new problem, it is simple. User must edit
 It is not allowed to edit any other class.
 The *ProblemData* class has the following structure:
 
-`testea`
-`//FILE: ProblemData.h`
+`testea
+//FILE: ProblemData.h`
 
    class ProblemData {
       private:
