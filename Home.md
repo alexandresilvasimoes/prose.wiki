@@ -68,8 +68,7 @@ The *ProblemData* class has the following structure:
 
 The ProblemRules store the rules of the problem. Its general structure is:
 
-{{{
-
+```
    //FILE: ProblemRules.h
 
    class ProblemRules
@@ -89,26 +88,26 @@ The ProblemRules store the rules of the problem. Its general structure is:
          Node* R3(Node*);                     //Rule 3 (receives a pointer to a father node, and returns a sun node)
          ...
    };
-}}}
+```
 
-== Steps for modeling your problems ==
+## Steps for modeling your problems ##
 
 In order to model your problem, you must accomplish the following steps:
 
-  # Model your states
-  # Assign your initial state
-  # Explain what are your goals
-  # Explain how to print your state
-  # Define your problem's rules
-  # Define your problem's heuristics and cost (If using heuristic-based algorithms)
+  * Model your states
+  * Assign your initial state
+  * Explain what are your goals
+  * Explain how to print your state
+  * Define your problem's rules
+  * Define your problem's heuristics and cost (If using heuristic-based algorithms)
 
 ----
 
-== 1. Model your states ==
+### 1. Model your states ###
 
 The first thing to think is: how can I model my states? The vars that you need to model your state must be inserted in your ProblemData class. Here are some examples:
 
-{{{
+```
    //FILE: ProblemData.h
 
    //Example for the Rubik's cube:
@@ -116,8 +115,9 @@ The first thing to think is: how can I model my states? The vars that you need t
       private:
          char cube[6][9];   //Model a cube with 6 faces and 9 cells in each face                  
          ...
-}}}
-{{{
+```
+
+```
    //FILE: ProblemData.h
 
    //Example for the Water-jugs problem:
@@ -126,13 +126,13 @@ The first thing to think is: how can I model my states? The vars that you need t
          int jar1;   //Store the amount of water in jar 1
          int jar2;   //Store the amount of water in jar 2
          ...
-}}}
+```
 
-== 2. Assigning a initial state ==
+### 2. Assigning a initial state ###
 
 You must create a initial state (problem search seed state) to your problem. Here are some examples:
 
-{{{
+```
    //FILE: ProblemData.cpp
 
    //Example for water-jugs problem:
@@ -141,9 +141,9 @@ You must create a initial state (problem search seed state) to your problem. Her
       jar1 = 0;   //Defines that there is no water in jar 1
       jar2 = 0;   //Defines that there is no water in jar 2
     }
-}}}
+```
 
-{{{
+```
    //FILE: ProblemData.cpp
 
    //Example for Hanoi tower problem: 
@@ -153,9 +153,9 @@ You must create a initial state (problem search seed state) to your problem. Her
       tower2[5] = {0,0,0,0,0}; 
       tower3[5] = {0,0,0,0,0}; 
    }
-}}}
+```
 
-{{{
+```
    //FILE: ProblemData.cpp
 
    //Example for Rubik's cube
@@ -168,14 +168,13 @@ You must create a initial state (problem search seed state) to your problem. Her
                     'B','B','B','B','B','B','B','B','B',
                     'R','R','R','Y','Y','Y','Y','Y','Y'};
    };
+```
 
-}}}
-
-== 3. Explain what are problem goals ==
+### 3. Explain what are problem goals ###
 
 In `ProblemData::isGoal(ProblemData* pdptr)`, you must develop a method that can return (1) if a state is a Goal and (0) otherwise, based on a pointer to a ProblemData.
 
-{{{
+```
    //FILE: ProblemData.cpp
 
    //Example for water-jugs problem
@@ -183,8 +182,9 @@ In `ProblemData::isGoal(ProblemData* pdptr)`, you must develop a method that can
    {
       if ((pdptr->getJar1()==2) || (pdptr->getJar2()==2)) return(1); else return(0);
    };
-}}}
-{{{
+```
+
+```
    //FILE: ProblemData.cpp
 
    //Example for Rubik's cube problem
@@ -201,13 +201,13 @@ In `ProblemData::isGoal(ProblemData* pdptr)`, you must develop a method that can
     }    
     if (faces_closed==6) return(1); else return(0);
    }; 
-}}}
+```
 
-== 4. Explain how to print your states in screen ==
+### 4. Explain how to print your states in screen ###
 
 In `ProblemData::print(void)`, you must return a char pointer with the data that will be printed in a state.
 
-{{{
+```
    //FILE: ProblemData.cpp
 
    //Example for the Rubik's cube
@@ -227,8 +227,9 @@ In `ProblemData::print(void)`, you must return a char pointer with the data that
       strcat(buffer, "]>");
       return(buffer);
    };
-}}}
-{{{
+```
+
+```
    //FILE: ProblemData.cpp
   
    //Example for the Water-jugs problem
@@ -239,11 +240,11 @@ In `ProblemData::print(void)`, you must return a char pointer with the data that
       sprintf(buffer, "<%d,%d>", jar1, jar2);
       return(buffer);
    };
-}}}
+```
 
-== 5. Define your rules! ==
+### 5. Define your rules! ###
 
-{{{
+```
    //FILE: ProblemRules.cpp
   
    //Example for the Water-jugs problem
@@ -287,8 +288,9 @@ In `ProblemData::print(void)`, you must return a char pointer with the data that
       return(father);
    };
    ...
-}}}
-{{{
+```
+
+```
   //FILE: ProblemRules.cpp
   
    //Example for the Hanoi tower problem
@@ -342,11 +344,11 @@ In `ProblemData::print(void)`, you must return a char pointer with the data that
    {
       return(ChangePin(0,2, father));
    };
-}}}
+```
 
-== 6. If you intent to work with heuristic-based approaches, define it!  ==
+### 6. If you intent to work with heuristic-based approaches, define it!  ###
 
-{{{
+```
   //FILE: ProblemData.cpp
 
    //Example for the Rubik's cube problem
@@ -377,12 +379,11 @@ In `ProblemData::print(void)`, you must return a char pointer with the data that
     }
    return(h);
    };
-}}}
+```
 
 Even if your problem will not use heuristics or cost, you cannot remove these methods. In this case, you should return (0) in both cases.
 
-{{{
-
+```
    //Example for the Water-jags problem (nor heuristic or cost are used)
 
    int ProblemData::cost(void)
@@ -394,4 +395,4 @@ Even if your problem will not use heuristics or cost, you cannot remove these me
    {
       return(0);
    };   
-}}}
+```
