@@ -1,3 +1,5 @@
+#summary Describes 8-Puzzle problem implementation in ProSE
+
 = What is it? =
 
 ProSE (Problem Search Environment) is a open source standard environment developed for teaching Artificial Intelligence search algorithms in C++. It is a search engine capable to work with all AI related problems in a single environment. You can use a modeled problem or can easily model new ones. ProSE current version is developed in DevC++ for windows. Just download, compile and run.
