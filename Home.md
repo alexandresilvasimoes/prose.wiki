@@ -90,20 +90,20 @@ The ProblemRules store the rules of the problem. Its general structure is:
    };
 ```
 
-## Steps for modeling your problems ##
+### Steps for modeling your problems ###
 
 In order to model your problem, you must accomplish the following steps:
 
-  * Model your states
-  * Assign your initial state
-  * Explain what are your goals
-  * Explain how to print your state
-  * Define your problem's rules
-  * Define your problem's heuristics and cost (If using heuristic-based algorithms)
+* Model your states
+* Assign your initial state
+* Explain what are your goals
+* Explain how to print your state
+* Define your problem's rules
+* Define your problem's heuristics and cost (If using heuristic-based algorithms)
 
 ----
 
-### 1. Model your states ###
+#### 1. Model your states ####
 
 The first thing to think is: how can I model my states? The vars that you need to model your state must be inserted in your ProblemData class. Here are some examples:
 
@@ -128,7 +128,7 @@ The first thing to think is: how can I model my states? The vars that you need t
          ...
 ```
 
-### 2. Assigning a initial state ###
+#### 2. Assigning a initial state ####
 
 You must create a initial state (problem search seed state) to your problem. Here are some examples:
 
@@ -170,7 +170,7 @@ You must create a initial state (problem search seed state) to your problem. Her
    };
 ```
 
-### 3. Explain what are problem goals ###
+#### 3. Explain what are problem goals ####
 
 In `ProblemData::isGoal(ProblemData* pdptr)`, you must develop a method that can return (1) if a state is a Goal and (0) otherwise, based on a pointer to a ProblemData.
 
@@ -203,7 +203,7 @@ In `ProblemData::isGoal(ProblemData* pdptr)`, you must develop a method that can
    }; 
 ```
 
-### 4. Explain how to print your states in screen ###
+#### 4. Explain how to print your states in screen ####
 
 In `ProblemData::print(void)`, you must return a char pointer with the data that will be printed in a state.
 
@@ -242,7 +242,7 @@ In `ProblemData::print(void)`, you must return a char pointer with the data that
    };
 ```
 
-### 5. Define your rules! ###
+#### 5. Define your rules! ####
 
 ```
    //FILE: ProblemRules.cpp
@@ -346,7 +346,7 @@ In `ProblemData::print(void)`, you must return a char pointer with the data that
    };
 ```
 
-### 6. If you intent to work with heuristic-based approaches, define it!  ###
+#### 6. If you intent to work with heuristic-based approaches, define it!  ####
 
 ```
   //FILE: ProblemData.cpp
