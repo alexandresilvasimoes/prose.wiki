@@ -49,7 +49,7 @@ It is not allowed to edit any other class.
 The *ProblemData* class has the following structure:
 
 `testea`
-`//FILE: ProblemData.h'
+`//FILE: ProblemData.h`
 
    class ProblemData {
       private:
