@@ -399,7 +399,7 @@ Even if your problem will not use heuristics or cost, you cannot remove these me
 
 ## Credits ##
 
-Prof. Dr. Alexandre da Silva Simões
+Prof. Dr. Alexandre da Silva Simões <br/>
 [www.sorocaba.unesp.br/professor/assimoes](www.sorocaba.unesp.br/professor/assimoes)
 
 Prof. Dr. Esther Luna Colombini
